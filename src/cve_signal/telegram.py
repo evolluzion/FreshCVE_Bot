@@ -22,7 +22,8 @@ def translate_to_ru(text: str) -> str:
     if text in _TRANSLATION_CACHE:
         return _TRANSLATION_CACHE[text]
     try:
-        translated = _TRANSLATOR.translate(text)
+        time.sleep(2)
+        translated = GoogleTranslator(source='auto', target='ru').translate(text)
         _TRANSLATION_CACHE[text] = translated
         return translated
     except Exception:
