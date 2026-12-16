@@ -16,14 +16,18 @@ maximum_cves_per_run = 25
 
 # A CVE must match at least one technology and one vulnerability signal.
 technology_keywords = [
-  "amazon web services",
-  "akamai",
-  "amazon elastic kubernetes service",
-  "aws",
-  "azure",
-  "caddy",
-  "cloudflare",
-  "cloud foundry",
+  "windows",
+  "windows server",
+  "microsoft exchange",
+  "exchange server",
+  "linux",
+  "linux kernel",
+  "php",
+  "mysql",
+  "mariadb",
+  "postgresql",
+  "microsoft sql server",
+  "sql server",
   "docker",
   "drupal",
   "envoy",
@@ -43,8 +47,6 @@ technology_keywords = [
   "apache http server",
   "apache tomcat",
   "spring framework",
-  "traefik",
-  "terraform",
   "wordpress",
 ]
 
