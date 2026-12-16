@@ -331,10 +331,10 @@ def _attack_text(cve: CVE) -> str:
     if cve.attack_vector:
         labels.append(translate_to_ru(cve.attack_vector))
     if cve.privileges_required:
-        labels.append(f"Привилегии: {translate_to_ru(cve.privileges_required)}")
+        labels.append(f"Privileges: {translate_to_ru(cve.privileges_required)}")
     if cve.user_interaction:
-        labels.append(f"Взаимодействие: {translate_to_ru(cve.user_interaction)}")
-    return " · ".join(labels) if labels else "Не указано"
+        labels.append(f"User interaction: {translate_to_ru(cve.user_interaction)}")
+    return " · ".join(labels) if labels else "Not specified"
 
 
 def _affected_text(cve: CVE) -> str:
