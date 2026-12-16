@@ -31,7 +31,6 @@ def translate_to_ru(text: str) -> str:
 
 TelegramSender = Callable[[Request, float], bytes]
 
-
 class TelegramClient:
     def __init__(
         self,
