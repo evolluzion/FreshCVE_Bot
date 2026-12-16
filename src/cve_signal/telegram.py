@@ -11,10 +11,7 @@ from urllib.request import Request, urlopen
 from cve_signal.exploits import ExploitMatch, SourceStatus
 from cve_signal.models import CVE
 
-from deep_translator import GoogleTranslator
-
-_TRANSLATION_CACHE: dict[str, str] = {}
-_TRANSLATOR = GoogleTranslator(source='auto', target='ru')
+from deep_translator import MyMemoryTranslator
 
 def translate_to_ru(text: str) -> str:
     if not text:
@@ -22,8 +19,7 @@ def translate_to_ru(text: str) -> str:
     if text in _TRANSLATION_CACHE:
         return _TRANSLATION_CACHE[text]
     try:
-        time.sleep(2)
-        translated = GoogleTranslator(source='auto', target='ru').translate(text)
+        translated = MyMemoryTranslator(source='en', target='ru').translate(text)
         _TRANSLATION_CACHE[text] = translated
         return translated
     except Exception:
