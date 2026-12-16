@@ -29,7 +29,6 @@ technology_keywords = [
   "microsoft sql server",
   "sql server",
   "docker",
-  "github enterprise",
   "gitlab",
   "kubernetes",
   "haproxy",
@@ -38,7 +37,6 @@ technology_keywords = [
   "apache http server",
   "apache tomcat",
   "spring framework",
-  "wordpress",
   ".net",
   ".net framework",
 ]
