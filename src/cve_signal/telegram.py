@@ -14,6 +14,7 @@ from cve_signal.models import CVE
 from deep_translator import GoogleTranslator
 
 _TRANSLATION_CACHE: dict[str, str] = {}
+_TRANSLATOR = GoogleTranslator(source='auto', target='ru')
 
 def translate_to_ru(text: str) -> str:
     if not text:
@@ -21,7 +22,7 @@ def translate_to_ru(text: str) -> str:
     if text in _TRANSLATION_CACHE:
         return _TRANSLATION_CACHE[text]
     try:
-        translated = GoogleTranslator(source='auto', target='ru').translate(text)
+        translated = _TRANSLATOR.translate(text)
         _TRANSLATION_CACHE[text] = translated
         return translated
     except Exception:
