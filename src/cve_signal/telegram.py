@@ -151,7 +151,7 @@ def format_alert(
         )
 
     if matches:
-        label = "New exploit evidence" if is_update else "Exploit evidence"
+        label = "New exploit evidence" if is_update else "Применение в мире"
         blocks.extend(("", f"<b>{label} ({len(matches)}):</b>"))
         added = 0
         for index, match in enumerate(matches, start=1):
@@ -355,7 +355,7 @@ def _attack_text(cve: CVE) -> str:
 
 def _affected_text(cve: CVE) -> str:
     values = cve.affected_ranges or cve.products
-    return _limited_join(values, 3, "Not specified")
+    return _limited_join(values, 3, "Не указано")
 
 
 def _limited_join(values: Sequence[str], limit: int, empty: str) -> str:
