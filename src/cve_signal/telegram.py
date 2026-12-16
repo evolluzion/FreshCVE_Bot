@@ -4,6 +4,7 @@ import html
 import json
 import os
 import time
+import requests
 from datetime import timezone
 from typing import Callable, Sequence
 from urllib.parse import urlencode, urlsplit
@@ -22,11 +23,20 @@ def translate_to_ru(text: str) -> str:
     if text in _TRANSLATION_CACHE:
         return _TRANSLATION_CACHE[text]
     try:
-        time.sleep(2)
-        translated = MyMemoryTranslator(source='auto', target='ru').translate(text)
-        _TRANSLATION_CACHE[text] = translated
-        return translated
-    except Exception:
+        r = requests.get(
+            "https://api.mymemory.translated.net/get",
+            params={"q": text[:500], "langpair": "en|ru"},
+            timeout=15,
+        )
+        data = r.json()
+        translated = data.get("responseData", {}).get("translatedText")
+        if translated and translated != text:
+            _TRANSLATION_CACHE[text] = translated
+            return translated
+        print(f"MyMemory response: {data}")
+        return text
+    except Exception as e:
+        print(f"MyMemory error: {e!r}")
         return text
 
 TelegramSender = Callable[[Request, float], bytes]
