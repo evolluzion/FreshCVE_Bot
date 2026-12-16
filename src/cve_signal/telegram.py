@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 from cve_signal.exploits import ExploitMatch, SourceStatus
 from cve_signal.models import CVE
 
-from deep_translator import YandexTranslator
+from deep_translator import MyMemoryTranslator
 
 _TRANSLATION_CACHE: dict[str, str] = {}
 
@@ -23,7 +23,7 @@ def translate_to_ru(text: str) -> str:
         return _TRANSLATION_CACHE[text]
     try:
         time.sleep(2)
-        translated = YandexTranslator(source='auto', target='ru').translate(text)
+        translated = MyMemoryTranslator(source='auto', target='ru').translate(text)
         _TRANSLATION_CACHE[text] = translated
         return translated
     except Exception:
