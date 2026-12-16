@@ -39,6 +39,7 @@ technology_keywords = [
   "spring framework",
   ".net",
   ".net framework",
+  "IIS",
 ]
 
 vulnerability_keywords = [
