@@ -11,6 +11,21 @@ from urllib.request import Request, urlopen
 from cve_signal.exploits import ExploitMatch, SourceStatus
 from cve_signal.models import CVE
 
+from deep_translator import GoogleTranslator
+
+_TRANSLATION_CACHE: dict[str, str] = {}
+
+def translate_to_ru(text: str) -> str:
+    if not text:
+        return text
+    if text in _TRANSLATION_CACHE:
+        return _TRANSLATION_CACHE[text]
+    try:
+        translated = GoogleTranslator(source='auto', target='ru').translate(text)
+        _TRANSLATION_CACHE[text] = translated
+        return translated
+    except Exception:
+        return text
 
 TelegramSender = Callable[[Request, float], bytes]
 
@@ -82,7 +97,7 @@ def format_alert(
     score = f"{cve.cvss_score:.1f}" if cve.cvss_score is not None else "N/A"
     confidence = _overall_confidence(matches)
     headline = _headline(confidence, is_update)
-    description = _truncate(cve.description, 650)
+    description = translate_to_ru(_truncate(cve.description, 650))
     affected = _affected_text(cve)
     cwes = _limited_join(cve.cwes, 4, "CWE not specified")
     nvd_url = f"https://nvd.nist.gov/vuln/detail/{cve.cve_id}"
@@ -302,23 +317,23 @@ def _overall_confidence(matches: Sequence[ExploitMatch]) -> str | None:
 
 def _headline(confidence: str | None, is_update: bool) -> str:
     if confidence == "confirmed":
-        return "NEW CONFIRMED EXPLOIT" if is_update else "CONFIRMED EXPLOIT"
+        return "НОВЫЙ ПОДТВЕРЖДЁННЫЙ ЭКСПЛОЙТ" if is_update else "ПОДТВЕРЖДЁННЫЙ ЭКСПЛОЙТ"
     if confidence == "strong":
-        return "NEW STRONG EXPLOIT SIGNAL" if is_update else "STRONG EXPLOIT SIGNAL"
+        return "НОВЫЙ СИЛЬНЫЙ СИГНАЛ" if is_update else "СИЛЬНЫЙ СИГНАЛ"
     if confidence == "possible":
-        return "NEW POSSIBLE POC" if is_update else "POSSIBLE POC"
-    return "CVE UPDATE" if is_update else "NEW CVE"
+        return "НОВЫЙ ВОЗМОЖНЫЙ POC" if is_update else "ВОЗМОЖНЫЙ POC"
+    return "ОБНОВЛЕНИЕ CVE" if is_update else "НОВАЯ CVE"
 
 
 def _attack_text(cve: CVE) -> str:
     labels = []
     if cve.attack_vector:
-        labels.append(cve.attack_vector)
+        labels.append(translate_to_ru(cve.attack_vector))
     if cve.privileges_required:
-        labels.append(f"Privileges: {cve.privileges_required}")
+        labels.append(f"Привилегии: {translate_to_ru(cve.privileges_required)}")
     if cve.user_interaction:
-        labels.append(f"User interaction: {cve.user_interaction}")
-    return " · ".join(labels) if labels else "Not specified"
+        labels.append(f"Взаимодействие: {translate_to_ru(cve.user_interaction)}")
+    return " · ".join(labels) if labels else "Не указано"
 
 
 def _affected_text(cve: CVE) -> str:
