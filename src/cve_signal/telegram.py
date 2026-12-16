@@ -151,7 +151,7 @@ def format_alert(
         )
 
     if matches:
-        label = "New exploit evidence" if is_update else "Применение в мире"
+        label = "New exploit evidence" if is_update else "Exploit evidence"
         blocks.extend(("", f"<b>{label} ({len(matches)}):</b>"))
         added = 0
         for index, match in enumerate(matches, start=1):
