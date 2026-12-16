@@ -142,7 +142,7 @@ def format_alert(
         + cve.published.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     ]
     if cve.kev_due_date:
-        blocks.append(f"<b>Срок KEV:</b> {html.escape(cve.kev_due_date)}")
+        blocks.append(f"<b>KEV due:</b> {html.escape(cve.kev_due_date)}")
     if cve.known_ransomware_use and cve.known_ransomware_use.lower() == "known":
         blocks.append("<b>Часть Ransomware:</b> Да")
     if cve.kev_required_action:
