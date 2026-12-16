@@ -318,12 +318,12 @@ def _overall_confidence(matches: Sequence[ExploitMatch]) -> str | None:
 
 def _headline(confidence: str | None, is_update: bool) -> str:
     if confidence == "confirmed":
-        return "НОВЫЙ ПОДТВЕРЖДЁННЫЙ ЭКСПЛОЙТ" if is_update else "ПОДТВЕРЖДЁННЫЙ ЭКСПЛОЙТ"
+        return "NEW CONFIRMED EXPLOIT" if is_update else "CONFIRMED EXPLOIT"
     if confidence == "strong":
-        return "НОВЫЙ СИЛЬНЫЙ СИГНАЛ" if is_update else "СИЛЬНЫЙ СИГНАЛ"
+        return "NEW STRONG EXPLOIT SIGNAL" if is_update else "STRONG EXPLOIT SIGNAL"
     if confidence == "possible":
-        return "НОВЫЙ ВОЗМОЖНЫЙ POC" if is_update else "ВОЗМОЖНЫЙ POC"
-    return "ОБНОВЛЕНИЕ CVE" if is_update else "НОВАЯ CVE"
+        return "NEW POSSIBLE POC" if is_update else "POSSIBLE POC"
+    return "CVE UPDATE" if is_update else "NEW CVE"
 
 
 def _attack_text(cve: CVE) -> str:
