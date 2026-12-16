@@ -16,8 +16,14 @@ from cve_signal.models import CVE
 from deep_translator import MyMemoryTranslator
 
 _TRANSLATION_CACHE: dict[str, str] = {}
-
-import requests
+_ATTACK_VECTOR_RU = {
+    "NETWORK": "Сеть",
+    "ADJACENT": "Смежная сеть",
+    "LOCAL": "Локально",
+    "PHYSICAL": "Физический доступ",
+}
+_PRIV_RU = {"NONE": "Нет", "LOW": "Низкие", "HIGH": "Высокие"}
+_UI_RU = {"NONE": "Не требуется", "REQUIRED": "Требуется"}
 
 def translate_to_ru(text: str) -> str:
     if not text:
@@ -129,19 +135,19 @@ def format_alert(
         "",
         html.escape(description),
         "",
-        f"<b>Attack:</b> {html.escape(_attack_text(cve))}",
-        f"<b>Affected:</b> {html.escape(affected)}",
+        f"<b>Вектор атаки:</b> {html.escape(_attack_text(cve))}",
+        f"<b>Продукты:</b> {html.escape(affected)}",
         f"<b>CWE:</b> {html.escape(cwes)}",
-        "<b>Published:</b> "
+        "<b>Опубликовано:</b> "
         + cve.published.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     ]
     if cve.kev_due_date:
-        blocks.append(f"<b>KEV due:</b> {html.escape(cve.kev_due_date)}")
+        blocks.append(f"<b>Срок KEV:</b> {html.escape(cve.kev_due_date)}")
     if cve.known_ransomware_use and cve.known_ransomware_use.lower() == "known":
-        blocks.append("<b>Ransomware use:</b> Known")
+        blocks.append("<b>Часть Ransomware:</b> Да")
     if cve.kev_required_action:
         blocks.append(
-            f"<b>Required action:</b> {html.escape(_truncate(cve.kev_required_action, 240))}"
+            f"<b>Требуемые действия:</b> {html.escape(_truncate(cve.kev_required_action, 240))}"
         )
 
     if matches:
@@ -333,7 +339,7 @@ def _headline(confidence: str | None, is_update: bool) -> str:
         return "NEW STRONG EXPLOIT SIGNAL" if is_update else "STRONG EXPLOIT SIGNAL"
     if confidence == "possible":
         return "NEW POSSIBLE POC" if is_update else "POSSIBLE POC"
-    return "CVE UPDATE" if is_update else "NEW CVE"
+    return "CVE UPDATE" if is_update else "НОВЫЙ CVE"
 
 
 def _attack_text(cve: CVE) -> str:
@@ -341,10 +347,10 @@ def _attack_text(cve: CVE) -> str:
     if cve.attack_vector:
         labels.append(translate_to_ru(cve.attack_vector))
     if cve.privileges_required:
-        labels.append(f"Privileges: {translate_to_ru(cve.privileges_required)}")
+        labels.append(f"Привилегии: {translate_to_ru(cve.privileges_required)}")
     if cve.user_interaction:
-        labels.append(f"User interaction: {translate_to_ru(cve.user_interaction)}")
-    return " · ".join(labels) if labels else "Not specified"
+        labels.append(f"Взаимодействие: {translate_to_ru(cve.user_interaction)}")
+    return " · ".join(labels) if labels else "Не указано"
 
 
 def _affected_text(cve: CVE) -> str:
