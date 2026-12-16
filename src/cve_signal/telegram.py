@@ -3,6 +3,7 @@ from __future__ import annotations
 import html
 import json
 import os
+import time
 from datetime import timezone
 from typing import Callable, Sequence
 from urllib.parse import urlencode, urlsplit
@@ -11,7 +12,9 @@ from urllib.request import Request, urlopen
 from cve_signal.exploits import ExploitMatch, SourceStatus
 from cve_signal.models import CVE
 
-from deep_translator import MyMemoryTranslator
+from deep_translator import GoogleTranslator
+
+_TRANSLATION_CACHE: dict[str, str] = {}
 
 def translate_to_ru(text: str) -> str:
     if not text:
@@ -19,7 +22,8 @@ def translate_to_ru(text: str) -> str:
     if text in _TRANSLATION_CACHE:
         return _TRANSLATION_CACHE[text]
     try:
-        translated = MyMemoryTranslator(source='en', target='ru').translate(text)
+        time.sleep(2)
+        translated = GoogleTranslator(source='auto', target='ru').translate(text)
         _TRANSLATION_CACHE[text] = translated
         return translated
     except Exception:
