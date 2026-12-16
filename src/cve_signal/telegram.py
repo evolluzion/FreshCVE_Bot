@@ -17,26 +17,26 @@ from deep_translator import MyMemoryTranslator
 
 _TRANSLATION_CACHE: dict[str, str] = {}
 
+import requests
+
 def translate_to_ru(text: str) -> str:
     if not text:
         return text
     if text in _TRANSLATION_CACHE:
         return _TRANSLATION_CACHE[text]
     try:
-        r = requests.get(
-            "https://api.mymemory.translated.net/get",
-            params={"q": text[:500], "langpair": "en|ru"},
+        r = requests.post(
+            "https://translate.googleapis.com/translate_a/single",
+            params={"client": "gtx", "sl": "en", "tl": "ru", "dt": "t"},
+            data={"q": text[:500]},
             timeout=15,
         )
         data = r.json()
-        translated = data.get("responseData", {}).get("translatedText")
-        if translated and translated != text:
-            _TRANSLATION_CACHE[text] = translated
-            return translated
-        print(f"MyMemory response: {data}")
-        return text
+        translated = "".join(part[0] for part in data[0])
+        _TRANSLATION_CACHE[text] = translated
+        return translated
     except Exception as e:
-        print(f"MyMemory error: {e!r}")
+        print(f"Google error: {e!r}")
         return text
 
 TelegramSender = Callable[[Request, float], bytes]
